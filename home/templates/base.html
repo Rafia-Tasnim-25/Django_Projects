@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <title>{% block title %}Receipt Print{% endblock %}</title>
+    <style>
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        body {
+          background-color: #fff !important;
+        }
+        .card {
+          box-shadow: none !important;
+          border: 1px solid #dee2e6 !important;
+        }
+      }
+    </style>
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body class="bg-light">
+    {% block navbar %}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 no-print">
+      <div class="container">
+        <a class="navbar-brand" href="/">Receipt Print</a>
+        <div class="d-flex gap-2">
+          {% block nav_actions %}
+          <a href="/" class="btn btn-outline-light btn-sm">
+            <i class="fa-solid fa-receipt me-1"></i>Receipts
+          </a>
+          <a href="/pdf/" class="btn btn-outline-light btn-sm">
+            <i class="fa-solid fa-file-pdf me-1"></i>PDF View
+          </a>
+          <a href="/logout/" class="btn btn-outline-danger btn-sm">
+            <i class="fa-solid fa-right-from-bracket me-1"></i>Logout
+          </a>
+          {% endblock %}
+        </div>
+      </div>
+    </nav>
+    {% endblock %}
+
+    <main class="{% block container_class %}container pb-5{% endblock %}">
+      {% if messages %}
+      <div class="no-print">
+        {% for message in messages %}
+        <div
+          class="alert alert-{{ message.tags }} alert-dismissible fade show"
+          role="alert"
+        >
+          {{ message }}
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close"
+          ></button>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %} {% block content %}{% endblock %}
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

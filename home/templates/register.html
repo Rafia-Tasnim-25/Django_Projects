@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <title>Register - Receipt Print</title>
+    <style>
+      .brand-title {
+        color: green;
+        font-weight: bold;
+        font-family: "Times New Roman", Times, serif;
+      }
+    </style>
+  </head>
+  <body class="bg-light">
+    <div
+      class="container min-vh-100 d-flex align-items-center justify-content-center"
+    >
+      <div class="col-12 col-sm-8 col-md-5 col-lg-4">
+        <div class="bg-white card shadow p-4" id="reg">
+          <h3 class="brand-title text-center">Receipt Print</h3>
+          <h4
+            class="text-center mb-3"
+            style="font-family: &quot;Times New Roman&quot;, Times, serif"
+          >
+            Create Account
+          </h4>
+
+          {% if messages %} {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} py-2" role="alert">
+            {{ message }}
+          </div>
+          {% endfor %} {% endif %}
+
+          <form action="" method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <input
+                type="text"
+                class="form-control"
+                name="username"
+                placeholder="Username"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <input
+                type="password"
+                class="form-control"
+                name="password"
+                placeholder="Password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-success w-100">
+              Register
+            </button>
+          </form>
+
+          <p class="text-center mt-3 mb-0" style="color: #555">
+            Already have an account?
+            <a href="/login/" style="color: #007bff">Login</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
